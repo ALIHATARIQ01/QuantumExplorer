@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Quantum Explorer: an interactive course that teaches quantum computing through live, simulator-driven visualizations." />
+    <meta name="theme-color" content="#f3ece1" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <title>Quantum Explorer</title>
+    <script>
+      // Apply the saved or system theme before the first paint (no light flash in dark mode).
+      try {
+        var t = localStorage.getItem('quantum-explorer:theme');
+        var dark = t ? t === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (dark) document.documentElement.classList.add('dark');
+        if (localStorage.getItem('quantum-explorer:motion') === 'reduce') document.documentElement.classList.add('reduce-motion');
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>Quantum Explorer needs JavaScript to run its simulations.</noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,275 @@
+@import "tailwindcss";
+
+/*
+ * Visual language: warm "paper" surfaces, ink outlines, monospace type and a
+ * leaf-green accent for navigation and progress. Quantum data keeps its own
+ * indigo/orange palette so amplitudes read clearly against the paper.
+ */
+@theme {
+  --font-sans: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+  --color-sand: #f3ece1;
+  --color-paper: #faf6ef;
+  --color-line: #e2d8c6;
+  --color-ink: #2b2620;
+  --color-leaf-50: #f1f8e6;
+  --color-leaf-100: #e3f1cf;
+  --color-leaf-200: #cfe8a9;
+  --color-leaf-400: #8fc35c;
+  --color-leaf-600: #4f8a2b;
+  --color-leaf-800: #2f5a17;
+}
+
+:root {
+  color-scheme: light;
+  /* Surfaces and strokes used inside SVG diagrams and charts. */
+  --surface: #fffdf8;
+  --surface-2: #f7f1e6;
+  --label: #7a6f60;
+  --svg-ink: #2b2620;
+  --svg-text: #334155;
+  --svg-muted: #64748b;
+  --svg-grid: #cbd5e1;
+  --svg-grid-soft: #e2e8f0;
+  --svg-wire: #475569;
+  --sphere-a: #fffdf8;
+  --sphere-b: #f1e9da;
+  --sphere-c: #ddd0b8;
+  --sphere-grid: #b9a98f;
+  --chart-bg: #fafaf9;
+  /* Quantum data colours: indigo for amplitude, orange for negative / second qubit. */
+  --q1: #4f46e5;
+  --q1-soft: #a5b4fc;
+  --q1-mid: #818cf8;
+  --q1-tint: #eef2ff;
+  --q1-tint-2: #c7d2fe;
+  --q2: #f97316;
+  --q2-dark: #ea580c;
+  --warn: #f59e0b;
+  --iso-line: rgba(120, 100, 70, 0.08);
+  --gate: #4f46e5;
+  --gate-text: #ffffff;
+  --gate-block: #6d5fd6;
+}
+
+/*
+ * Dark theme: the same "paper and ink" language at night. Tailwind v4 reads
+ * every palette colour from a CSS variable, so redefining the variables here
+ * re-colours all utilities at once; SVGs use the variables above.
+ */
+:root.dark {
+  color-scheme: dark;
+  --color-sand: #171512;
+  --color-paper: #211e1a;
+  --color-line: #3b352d;
+  --color-ink: #ede5d8;
+  --color-leaf-50: #1c2614;
+  --color-leaf-100: #243318;
+  --color-leaf-200: #2e4a1b;
+  --color-leaf-400: #6fa83f;
+  --color-leaf-600: #93c862;
+  --color-leaf-800: #d3ebb0;
+  --color-stone-50: #1e1b18;
+  --color-stone-100: #29251f;
+  --color-stone-200: #39332c;
+  --color-stone-300: #4d463e;
+  --color-stone-400: #857c71;
+  --color-stone-500: #a1978b;
+  --color-stone-600: #bdb3a6;
+  --color-stone-700: #d3cabe;
+  --color-stone-800: #e4dccf;
+  --color-stone-900: #f2ebe0;
+  --color-amber-50: #2c2210;
+  --color-amber-100: #3a2c12;
+  --color-amber-300: #8a6420;
+  --color-amber-700: #f2c46b;
+  --color-amber-800: #f6d28a;
+  --color-amber-900: #fae1ae;
+  --color-emerald-50: #10261c;
+  --color-emerald-100: #163325;
+  --color-emerald-300: #2f7a55;
+  --color-emerald-700: #7fdcb0;
+  --color-emerald-800: #9ce6c2;
+  --color-emerald-900: #bff0d7;
+  --color-rose-50: #2c1518;
+  --color-rose-100: #3b1a1f;
+  --color-rose-300: #8a3b46;
+  --color-rose-700: #f5a3ae;
+  --color-rose-800: #f8b8c1;
+  --color-rose-900: #fbd0d6;
+  --color-orange-50: #2c1c10;
+  --color-orange-900: #fbd5b5;
+  --color-sky-100: #10283a;
+  --color-sky-700: #8ccff5;
+  --color-sky-800: #a9dbf8;
+  --color-violet-50: #221a33;
+  --color-violet-100: #2b2142;
+  --color-violet-700: #c4b2f5;
+  --color-violet-800: #d4c6f8;
+  --color-indigo-700: #a5b4fc;
+  --surface: #2a2621;
+  --surface-2: #1d1a17;
+  --label: #a69b8c;
+  --svg-ink: #ede5d8;
+  --svg-text: #d3cabe;
+  --svg-muted: #a1978b;
+  --svg-grid: #4d463e;
+  --svg-grid-soft: #39332c;
+  --svg-wire: #a1978b;
+  --sphere-a: #3a342c;
+  --sphere-b: #2a2621;
+  --sphere-c: #1d1a17;
+  --sphere-grid: #6b6156;
+  --chart-bg: #1d1a17;
+  --q1: #8b93ff;
+  --q1-soft: #5b61b8;
+  --q1-mid: #7c84f2;
+  --q1-tint: #252440;
+  --q1-tint-2: #353469;
+  --q2: #fb923c;
+  --q2-dark: #fb923c;
+  --warn: #fbbf24;
+  --iso-line: rgba(237, 229, 216, 0.05);
+  --gate: #6366f1;
+  --gate-text: #ffffff;
+  --gate-block: #5146b8;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  @apply bg-sand text-ink antialiased;
+  font-size: 15px;
+}
+
+/* Visible keyboard focus for every interactive element. */
+:focus-visible {
+  outline: 2.5px solid var(--color-leaf-600);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+.ket {
+  font-family: var(--font-mono);
+}
+
+input[type='range'] {
+  accent-color: var(--color-leaf-600);
+}
+
+/* Paper card: the main surface. */
+.paper {
+  background: var(--color-paper);
+  border: 1px solid var(--color-line);
+  border-radius: 1rem;
+}
+
+/* Ink chip / button: dark outline with a small solid shadow, as on hand-drawn diagrams. */
+.ink-btn {
+  border: 1.5px solid var(--color-ink);
+  border-radius: 0.6rem;
+  background: var(--surface);
+  box-shadow: 0 2px 0 var(--color-ink);
+  transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.15s;
+}
+.ink-btn:hover:not(:disabled) {
+  background: var(--color-paper);
+}
+.ink-btn:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 0 0 var(--color-ink);
+}
+.ink-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.leaf-btn {
+  background: var(--color-leaf-200);
+  border-color: var(--color-leaf-800);
+  color: var(--color-leaf-800);
+  box-shadow: 0 2px 0 var(--color-leaf-800);
+}
+.leaf-btn:hover:not(:disabled) {
+  background: var(--color-leaf-100);
+}
+
+/* Small outlined pill. */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  border: 1.5px solid var(--color-ink);
+  border-radius: 999px;
+  padding: 0.05rem 0.6rem;
+  font-size: 11px;
+  font-weight: 600;
+  background: var(--surface);
+}
+
+/* Section label: tiny uppercase mono. */
+.label {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--label);
+}
+
+/* Isometric grid backdrop for the lesson stage. */
+.iso-grid {
+  background-color: var(--surface-2);
+  background-image:
+    repeating-linear-gradient(30deg, var(--iso-line) 0 1px, transparent 1px 28px),
+    repeating-linear-gradient(150deg, var(--iso-line) 0 1px, transparent 1px 28px);
+}
+
+/* Reduced motion: honoured from the OS setting, or forced with the in-app toggle (html.reduce-motion). */
+:root.reduce-motion *,
+:root.reduce-motion *::before,
+:root.reduce-motion *::after {
+  animation-duration: 0.01ms !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Screen change inside a lesson: fade and slide in. */
+@keyframes screen-in {
+  from {
+    opacity: 0;
+    transform: translateX(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.screen-in {
+  animation: screen-in 0.28s ease-out;
+}
+
+/* Glossary term: dotted underline, tooltip on hover / focus / tap. */
+.term {
+  text-decoration: underline dotted var(--color-leaf-600);
+  text-underline-offset: 3px;
+  cursor: help;
+}
+
+/* Playground grid cells while dragging a gate. */
+.drop-target {
+  outline: 2px dashed var(--q1);
+  outline-offset: -3px;
+}
