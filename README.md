@@ -100,15 +100,6 @@ npm run build      # type-checks (tsc -b) and builds to dist/
 npm run preview    # serve the production build locally
 ```
 
-## Deploy to Vercel
-
-1. Push this folder to a GitHub, GitLab or Bitbucket repository.
-2. At [vercel.com](https://vercel.com) choose **Add New… → Project** and import the repository. Vercel detects **Vite**.
-3. Build Command `npm run build`, Output Directory `dist`, Install Command `npm install`. No environment variables.
-4. Click **Deploy**. Hash routing means no rewrite rules are needed, and shared Playground links work on any static host.
-
-Or from the command line: `npm i -g vercel`, then `vercel` and `vercel --prod` in this folder.
-
 ## Using exports in Qiskit
 
 Quantum Explorer draws **qubit 0 as the leftmost bit** of every label. Qiskit prints bitstrings with qubit 0 on the right, so a Qiskit count key `"001"` corresponds to `|100⟩` here. The exported code carries this note as a comment. Rotations and phases are exported as `rx/ry/rz`, `u1` (OpenQASM) / `p` (Qiskit) and `cu1` / `cp`; QFT blocks are expanded into H, controlled-phase and SWAP gates.
