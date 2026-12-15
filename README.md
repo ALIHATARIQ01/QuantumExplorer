@@ -2,6 +2,9 @@
 
 An interactive course that teaches quantum computing through live visualizations: **18 lessons in 4 modules, 4 engine-checked challenges, a free circuit Playground**, a progress dashboard and a glossary. Every sphere, bar chart, histogram and animation frame is computed by a hand-written quantum simulator that runs in the browser. There is no backend and no API key: the site is fully static and deploys for free on Vercel.
 
+**Live demo:** [https://quantum-explorer-ppep1a35v-imalihatariq-3794.vercel.app/#/](https://quantum-explorer-ppep1a35v-imalihatariq-3794.vercel.app/#/)
+
+
 ## Course
 
 | Module | Lessons |
